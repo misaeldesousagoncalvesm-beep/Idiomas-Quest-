@@ -1,0 +1,6 @@
+{
+  "appId": "com.idiomasquest.app",
+  "appName": "Idiomas Quest",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

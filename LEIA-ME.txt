@@ -1,0 +1,19 @@
+IDIOMAS QUEST - PROJETO ANDROID
+
+O arquivo www/index.html contém a versão Pronúncia Melhorada.
+O projeto usa Capacitor para empacotar o HTML como aplicativo Android.
+
+COMO GERAR O APK PELO GITHUB:
+1. Crie um repositório no GitHub.
+2. Envie todos os arquivos desta pasta para a branch main.
+3. Abra a aba Actions do repositório.
+4. Selecione "Gerar APK Android" e clique em Run workflow.
+5. Quando terminar, abra a execução e baixe o artefato Idiomas-Quest-APK.
+6. Dentro dele estará o app-debug.apk para instalar no Android.
+
+OBSERVAÇÃO IMPORTANTE:
+O reconhecimento de fala atual usa a API Web Speech do navegador. Em Android WebView,
+essa API pode não estar disponível ou funcionar de forma inconsistente. Antes de publicar,
+é necessário testar no aparelho e, se necessário, integrar reconhecimento de fala nativo.
+
+Este é um APK de teste (debug), não uma versão assinada para publicação na Play Store.
