@@ -2,5 +2,16 @@
   "appId": "com.idiomasquest.app",
   "appName": "Idiomas Quest",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "icon": "icon-only.png"
+  },
+  "splash": {
+    "src": "splash.png",
+    "launchShowDuration": 2000,
+    "backgroundColor": "#ffffff",
+    "androidSplashResourceName": "splash"
+  }
 }
