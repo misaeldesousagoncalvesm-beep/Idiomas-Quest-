@@ -1,0 +1,11 @@
+ÍCONE DO IDIOMAS QUEST
+
+Coloque nesta pasta a imagem da logo com o nome exato: icon.png
+
+Requisitos recomendados:
+- PNG quadrado, 1024 x 1024 pixels.
+- Logo centralizada e com espaço livre nas bordas.
+- Não use imagem com transparência total no fundo; prefira fundo preenchido.
+
+Depois envie esta pasta ao GitHub junto com o restante do projeto.
+O workflow Gerar APK Android vai criar os tamanhos e formatos de ícone necessários.
