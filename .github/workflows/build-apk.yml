@@ -37,9 +37,6 @@ jobs:
           cp resources/icon.png assets/icon-only.png
           cp resources/icon.png assets/splash.png
 
-      - name: Gerar ícones Android
-        run: npx capacitor-assets generate --android
-
       - name: Preparar reconhecimento de voz
         run: node Idiomas-Quest-/scripts/fix-speech-recognition.js
 
@@ -48,6 +45,13 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           fi
+
+      - name: Gerar ícones Android com a nova logo
+        run: |
+          test -d android/app/src/main/res
+          npx capacitor-assets generate --android
+          test -f android/app/src/main/res/mipmap-xxxhdpi-v4/ic_launcher.png
+          echo "Ícones Android gerados a partir da nova logo."
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
