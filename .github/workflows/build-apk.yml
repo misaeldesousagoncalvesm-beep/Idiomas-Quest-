@@ -16,13 +16,14 @@ jobs:
     timeout-minutes: 40
 
     steps:
-      - name: Baixar o projeto
+      - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js
+      - name: Configurar Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: 22
+          cache: npm
 
       - name: Configurar Java
         uses: actions/setup-java@v4
@@ -31,44 +32,42 @@ jobs:
           java-version: '21'
 
       - name: Instalar dependências
-        run: npm install
+        run: npm ci
 
-      - name: Conferir arquivos essenciais
+      - name: Verificar logo nova
         run: |
-          test -f package.json
-          test -f capacitor.config.json
-          test -f www/index.html
-          test -f Idiomas-Quest-/scripts/fix-speech-recognition.js
+          test -f assets/icon-only.png || {
+            echo "ERRO: assets/icon-only.png não encontrado"
+            exit 1
+          }
 
-      - name: Preparar reconhecimento de voz nativo
+      - name: Gerar ícones Android com a logo nova
+        run: npx capacitor-assets generate --android
+
+      - name: Preparar reconhecimento de voz
         run: node Idiomas-Quest-/scripts/fix-speech-recognition.js
 
-      - name: Conferir arquivo de reconhecimento gerado
-        run: test -f www/iq-native-speech.js
-
-      - name: Criar projeto Android se ainda não existir
+      - name: Criar Android
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
-      - name: Sincronizar Capacitor e plugins
+      - name: Sincronizar Capacitor
         run: npx cap sync android
 
-      - name: Garantir permissão de microfone
-        shell: bash
+      - name: Aplicar permissão de microfone
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if ! grep -q 'android.permission.RECORD_AUDIO' "$MANIFEST"; then
-            sed -i '/<manifest/a\    <uses-permission android:name="android.permission.RECORD_AUDIO" />' "$MANIFEST"
+            sed -i '/<application/i\    <uses-permission android:name="android.permission.RECORD_AUDIO" />' "$MANIFEST"
           fi
 
-      - name: Preparar Gradle
-        run: chmod +x android/gradlew
-
-      - name: Compilar APK de teste
+      - name: Compilar APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
@@ -76,4 +75,3 @@ jobs:
           name: Idiomas-Quest-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
