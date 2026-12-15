@@ -1,20 +1,30 @@
-IDIOMAS QUEST — PROJETO ANDROID COMPLETO
+IDIOMAS QUEST - INSTRUÇÕES DO PROJETO
 
-Conteúdo:
-- www/index.html: aplicativo e conteúdo das lições.
-- resources/icon.png: logo oficial Idiomas Quest usada para gerar o ícone do APK.
-- capacitor.config.json e package.json: configuração do Capacitor.
-- .github/workflows/build-apk.yml: cria a pasta android automaticamente, gera os ícones, sincroniza o app e compila o APK.
+ESTRUTURA DOS ARQUIVOS:
 
-COMO PUBLICAR NO GITHUB
-1. Extraia este ZIP.
-2. Envie o conteúdo da pasta Idiomas_Quest_Android para a raiz do repositório (não envie a pasta externa que contém o projeto).
-3. Confirme que www/index.html e resources/icon.png ficaram na raiz relativa do projeto.
-4. Abra Actions no GitHub e execute “Gerar APK Android - Idiomas Quest”, ou aguarde a compilação após enviar para main.
-5. Quando terminar, abra a execução e baixe o artefato Idiomas-Quest-APK-com-logo-atualizada.
+www/index.html
+resources/icon.png
+package.json
+capacitor.config.json
+.github/workflows/build-apk.yml
+LEIA-ME.txt
 
-IMPORTANTE
-- A pasta android não precisa existir no ZIP: o workflow cria um projeto Android limpo durante a compilação.
-- O reconhecimento de fala requer HTTPS e permissão de microfone. O GitHub Pages fornece HTTPS.
-- As vozes disponíveis dependem das vozes instaladas no Android/Chrome; o app seleciona a melhor voz disponível por idioma e personagem.
-- A quantidade de lições é normalizada para 248 por idioma, incluindo revisões guiadas com o vocabulário já apresentado.
+COMO GERAR O APK:
+
+1. Envie todos os arquivos para o repositório do GitHub.
+2. Abra a aba Actions.
+3. Selecione "Gerar APK - Idiomas Quest".
+4. Clique em Run workflow.
+5. Aguarde a compilação terminar.
+6. Quando aparecer concluído, abra a execução.
+7. Baixe o artefato Idiomas-Quest-APK.
+
+LOGO:
+
+A imagem resources/icon.png é usada para gerar os ícones do aplicativo Android.
+
+IMPORTANTE:
+
+O workflow cria a pasta android automaticamente.
+Não exclua os arquivos de configuração.
+O APK de teste é gerado em formato Debug.
