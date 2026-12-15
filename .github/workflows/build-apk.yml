@@ -29,12 +29,18 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Instalar ferramenta de imagem
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
 
       - name: Preparar logo do aplicativo
         run: |
-          test -f resources/icon.png
+          test -f resources/icon-source.png
+          convert resources/icon-source.png -filter Lanczos -resize 1024x1024! resources/icon.png
           mkdir -p assets
           cp resources/icon.png assets/icon-only.png
           cp resources/icon.png assets/splash.png
