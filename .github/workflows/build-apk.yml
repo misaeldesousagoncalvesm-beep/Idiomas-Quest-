@@ -6,9 +6,6 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,18 +26,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Instalar ferramenta de imagem
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick
-
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
 
       - name: Preparar logo do aplicativo
         run: |
           test -f resources/icon-source.png
-          convert resources/icon-source.png -filter Lanczos -resize 1024x1024! resources/icon.png
+          node -e "require('sharp')('resources/icon-source.png').resize(1024, 1024).png().toFile('resources/icon.png').then(() => console.log('Logo redimensionada para 1024x1024')).catch(error => { console.error(error); process.exit(1); })"
           mkdir -p assets
           cp resources/icon.png assets/icon-only.png
           cp resources/icon.png assets/splash.png
